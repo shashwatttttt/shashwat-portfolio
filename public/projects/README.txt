@@ -1,0 +1,3 @@
+Optional project pictures. Name each file after the project title in lowercase with dashes:
+  xploitarena.webp   hackersvilla.webp   ffuf-gui.webp   ai-security-lab.webp   ...
+Any project without a picture shows a drawn cover instead. (Your old zip's assets/ folder already has the first three.)

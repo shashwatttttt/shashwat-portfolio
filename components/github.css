@@ -1,0 +1,22 @@
+.gh-card { background: var(--paper); border: 1px solid var(--line2); border-radius: 16px; padding: 24px; box-shadow: var(--shadow); --hx: #2da44e; }
+:root[data-theme='dark'] .gh-card { --hx: #39d353; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .gh-card { --hx: #39d353; } }
+.gh-stats { display: flex; flex-wrap: wrap; gap: 12px 40px; padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+.gh-stats div { display: grid; gap: 2px; }
+.gh-stats b { font-size: 1.6rem; line-height: 1.1; }
+.gh-stats .big b { font-size: 2.6rem; color: var(--hx); }
+.gh-stats span { font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: var(--mut); }
+.gh-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; font-size: .68rem; color: var(--mut); flex-wrap: wrap; }
+.gh-foot .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 6px #4ade80; margin-right: 6px; }
+.gh-foot .legend { display: inline-flex; align-items: center; gap: 4px; }
+.gh-foot .legend .gd { width: 11px; height: 11px; display: inline-block; aspect-ratio: auto; }
+.gh-recent { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+.gh-recent .k { font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mut); margin-bottom: 6px; }
+.gh-row { display: flex; align-items: center; gap: 12px; padding: 9px 6px; border-radius: 8px; font-size: .88rem; transition: background .2s; }
+a.gh-row:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.gh-row i { width: 22px; height: 22px; flex: none; display: grid; place-items: center; border: 1px solid var(--line2); border-radius: 6px; font-style: normal; font-size: .7rem; color: var(--mut); }
+.gh-row .tx { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: color-mix(in srgb, var(--ink) 78%, transparent); }
+.gh-row .tx b { color: var(--ink); font-weight: 600; }
+.gh-row time { flex: none; font: 500 .66rem var(--f-mono), monospace; color: var(--mut); white-space: nowrap; }
+.gh-card .soon a { border-bottom: 2px solid var(--hl); }
+@media (max-width: 800px) { .gh-card { padding: 16px; } }

@@ -1,0 +1,13 @@
+/* shared calendar heatmap (LeetCode + GitHub). Set --hx on a parent to colour it. */
+.hx-scroll { overflow-x: auto; padding-bottom: 4px; }
+.hx-heat { min-width: 640px; }
+.hx-months { position: relative; height: 16px; margin-bottom: 6px; font-size: .64rem; color: var(--mut); }
+.hx-months span { position: absolute; top: 0; }
+.hx-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); grid-auto-columns: 1fr; gap: 3px; }
+.gd { display: block; aspect-ratio: 1; border-radius: 2px; background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.gd.pad { visibility: hidden; }
+.gd.l1 { background: color-mix(in srgb, var(--hx, #ffa116) 35%, var(--paper)); }
+.gd.l2 { background: color-mix(in srgb, var(--hx, #ffa116) 58%, var(--paper)); }
+.gd.l3 { background: color-mix(in srgb, var(--hx, #ffa116) 80%, var(--paper)); }
+.gd.l4 { background: var(--hx, #ffa116); }
+.hx-grid .gd:hover { outline: 1px solid var(--ink); outline-offset: 1px; }

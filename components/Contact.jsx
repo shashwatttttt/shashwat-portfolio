@@ -34,7 +34,7 @@ export default function Contact({ n = 6 }) {
           <Item href={L.leetcode} label="LeetCode" />
           <Item href={L.resume} label="Résumé" ext={false} />
         </div>
-        <p className="mono tip">a private “leave your impression” note form arrives in Step 7.</p>
+        <p className="mono tip">or leave a private note in the section above.</p>
       </div>
     </section>
   );

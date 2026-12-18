@@ -23,8 +23,8 @@ export const ME = {
   links: {
     github: 'https://github.com/shashwatttttt',
     leetcode: 'https://leetcode.com/u/tshashwat568/',
-    linkedin: '', // TODO paste your LinkedIn URL
-    email: '', // TODO paste your email address
+    linkedin: 'https://www.linkedin.com/in/shashwatt-tiwari/',
+    email: 'tshashwat568@gmail.com',
     resume: '', // TODO later: put resume.pdf in /public and use '/resume.pdf'
   },
 };

@@ -35,6 +35,8 @@ function Row({ x }) {
 export default function GitHub({ n = 4 }) {
   const [d, setD] = useState(null);
   const [state, setState] = useState('loading'); // loading | live | stale | error
+  const [why, setWhy] = useState('');
+  const [again, setAgain] = useState(0);
   const [, tick] = useState(0);
 
   useEffect(() => {
@@ -45,20 +47,20 @@ export default function GitHub({ n = 4 }) {
     } catch (_) {}
     const pull = () =>
       fetch('/api/github')
-        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((r) => (r.ok ? r.json() : r.json().catch(() => ({})).then((j) => Promise.reject(j.detail || 'HTTP ' + r.status))))
         .then((j) => {
           if (!alive || !j.days) return;
           setD(j); setState('live');
           try { localStorage.setItem(KEY, JSON.stringify(j)); } catch (_) {}
         })
-        .catch(() => alive && setState((s) => (s === 'stale' ? 'stale' : 'error')));
+        .catch((e) => { if (!alive) return; setWhy(String(e || 'network error')); setState((s) => (s === 'stale' ? 'stale' : 'error')); });
     pull();
     const t = setInterval(() => !document.hidden && pull(), 60 * 1000);   // refresh every minute while open
     const clock = setInterval(() => tick((v) => v + 1), 30 * 1000);       // keep "x min ago" fresh
     const vis = () => !document.hidden && pull();
     document.addEventListener('visibilitychange', vis);
     return () => { alive = false; clearInterval(t); clearInterval(clock); document.removeEventListener('visibilitychange', vis); };
-  }, []);
+  }, [again]);
 
   const profile = ME.links.github;
   return (
@@ -73,7 +75,8 @@ export default function GitHub({ n = 4 }) {
         {!d && state === 'loading' ? <p className="mono soon">loading activity…</p> : null}
         {!d && state === 'error' ? (
           <p className="mono soon">
-            Couldn’t reach GitHub right now.{' '}
+            Couldn’t load GitHub activity ({why}).{' '}
+            <button type="button" className="retry" onClick={() => { setState('loading'); setAgain((v) => v + 1); }}>Try again</button>{' '}
             <a href={profile} target="_blank" rel="noopener noreferrer">Open the profile ↗</a>
           </p>
         ) : null}

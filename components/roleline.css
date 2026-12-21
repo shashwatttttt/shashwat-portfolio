@@ -1,0 +1,10 @@
+.roleline { display: grid; justify-items: center; gap: 8px; margin: 4px 0 4px; }
+.role-now { font-size: calc(1.55rem * var(--hs)); line-height: 1.2; cursor: text; min-height: 1.3em; }
+.rt { display: inline-block; padding: 0 .25em; color: var(--ink); animation: rt-in .55s cubic-bezier(.2,.8,.2,1) both;
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat left / 0% 100%; transition: background-size .5s cubic-bezier(.6,0,.2,1), color .25s .15s; }
+.rt.sel { background-size: 100% 100%; color: var(--bg); animation: none; }
+@keyframes rt-in { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.role-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-size: .78rem; color: var(--mut); }
+.role-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.role-meta svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .rt { animation: none; } }

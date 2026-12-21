@@ -37,6 +37,6 @@ export async function GET() {
       { headers: { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300' } },
     );
   } catch (e) {
-    return Response.json({ error: 'github unavailable' }, { status: 502 });
+    return Response.json({ error: 'github unavailable', detail: String((e && e.message) || e).slice(0, 160) }, { status: 502 });
   }
 }

@@ -1,0 +1,52 @@
+/* Scrapbook layer: floating nav pill, polaroid, highlighters, window-framed cards. Loaded after playful.css. */
+html { scroll-padding-top: 84px; }
+
+/* --- floating pill nav --- */
+.hd { position: fixed; top: 14px; left: 50%; translate: -50% 0; z-index: 70; width: max-content; max-width: calc(100% - 20px);
+  border: 1px solid var(--line2); border-radius: 999px; background: color-mix(in srgb, var(--paper) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); box-shadow: var(--shadow); }
+.hd .hd-bar { height: 50px; padding: 0 8px 0 22px; gap: 18px; width: auto; margin: 0; display: flex; align-items: center; }
+.hd { border-bottom: 1px solid var(--line2); }
+.hd .logo { margin-right: 2px; font-size: calc(1.45rem * var(--hs)); }
+.hd .nav { gap: 18px; }
+.clock { display: inline-flex; align-items: center; gap: 8px; font-size: .72rem; color: var(--mut); white-space: nowrap; }
+.clock i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; animation: pulse 1.8s infinite; }
+/* keep it on one line; drop the least important links as the screen narrows (About1 Work2 Stack3 Lab4 Code5 Shelf6 Contact7) */
+.hd, .hd .hd-bar, .hd .nav { white-space: nowrap; flex-wrap: nowrap; }
+@media (max-width: 760px) {
+  .hd .nav { display: flex; gap: 13px; }
+  .hd .nav a { font-size: .82rem; }
+  .hd .hd-bar { gap: 12px; padding-left: 16px; }
+}
+@media (max-width: 460px) { .hd .logo { display: none; } .hd .hd-bar { padding-left: 14px; gap: 10px; } .hd .nav { gap: 11px; } }
+
+/* --- hero --- */
+.hero { padding-top: 104px; }
+.polaroid { position: relative; margin: 0 0 24px; padding: 9px 9px 0; width: 148px; background: #fffdf6; color: #1b1a17; rotate: -3deg;
+  box-shadow: 0 12px 24px #0004, 0 0 0 1px #0001; transition: rotate .4s cubic-bezier(.3,1.6,.5,1), scale .3s; }
+.polaroid:hover { rotate: 2deg; scale: 1.05; }
+.polaroid .tape { position: absolute; left: 50%; top: -12px; width: 66px; height: 22px; translate: -50% 0; rotate: 3deg; background: color-mix(in srgb, #f0d77a 80%, transparent); border: 1px solid #0001; }
+.pl-ph { aspect-ratio: 1; overflow: hidden; display: grid; place-items: center; background: linear-gradient(135deg, #ffe9a8, #f7c9c0); }
+.pl-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pl-ph span { font-size: 3rem; line-height: 1; }
+.polaroid figcaption { padding: 7px 0 8px; font-size: 1.3rem; line-height: 1.1; }
+.dd-note { top: 112px; left: calc(50% - 215px); }
+
+.lead mark { color: inherit; padding: 1px 6px; border-radius: 6px; font-weight: 500; }
+.lead mark.k0 { background: color-mix(in srgb, var(--hl) 70%, transparent); }
+.lead mark.k1 { background: color-mix(in srgb, #38bdf8 32%, transparent); }
+.lead mark.k2 { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+
+/* --- project cards: a little window --- */
+.chrome { position: relative; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 13px 13px 0 0; border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--ink) 6%, var(--paper)); font-size: .64rem; color: var(--mut); }
+.chrome i { width: 10px; height: 10px; border-radius: 50%; background: #ef6a5e; }
+.chrome i:nth-child(2) { background: #f5be4f; } .chrome i:nth-child(3) { background: #61c554; margin-right: 8px; }
+.chrome s { position: absolute; right: 14px; top: -7px; width: 54px; height: 17px; rotate: 4deg; background: color-mix(in srgb, #f0d77a 78%, transparent); border: 1px solid #0001; text-decoration: none; }
+.card:nth-child(even) .chrome s { background: color-mix(in srgb, #9cc7ff 78%, transparent); rotate: -5deg; }
+.card .cover { border-radius: 0; }
+
+@media (max-width: 800px) { .polaroid { width: 128px; } }
+
+.d1 { left: auto !important; right: 14%; top: 9% !important; }
+.hd .logo { margin-right: 6px; }

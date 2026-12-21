@@ -16,10 +16,12 @@ function Cover({ p }) {
   }, []);
   const src = p.image || `/projects/${slug(p.title)}.webp`;
   return (
+    <>
+    <div className="chrome mono" aria-hidden="true"><i /><i /><i /><span>{slug(p.title)}.app</span><s /></div>
     <div className="cover">
       {!bad ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img ref={img} src={src} alt={`${p.title} preview`} loading="lazy" onError={() => setBad(true)} />
+        <img ref={img} src={src} alt={`${p.title} preview`} onLoad={(e) => e.currentTarget.naturalWidth === 0 && setBad(true)} onError={() => setBad(true)} />
       ) : (
         <div className="cover-art head" style={{ '--a': `${hash(p.title)}deg` }} aria-hidden="true">
           <span>{p.title[0]}</span>
@@ -31,6 +33,7 @@ function Cover({ p }) {
         {p.featured ? <span className="badge feat">featured</span> : null}
       </div>
     </div>
+    </>
   );
 }
 

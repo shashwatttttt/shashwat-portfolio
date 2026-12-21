@@ -1,5 +1,6 @@
 import './about.css';
 import HireMe from './HireMe';
+import AboutBoard from './AboutBoard';
 import { ME } from '../data/content';
 
 const CERTS = ['CompTIA PenTest+', 'TCM Security PSE', 'TryHackMe Jr Penetration Tester'];
@@ -41,6 +42,7 @@ export default function About() {
           </div>
         </div>
         <HireMe />
+        <AboutBoard />
       </div>
     </section>
   );

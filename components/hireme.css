@@ -1,0 +1,10 @@
+.hm-thread circle { fill: var(--ink); opacity: .55; }
+.hm-sign { cursor: grab; will-change: transform; transform-origin: 50% 50%; }
+.hm-sign.grab { cursor: grabbing; }
+.hm-sign:hover .hm-text { opacity: 1; }
+.hm-hint { position: absolute; right: 8px; top: 164px; rotate: 8deg; font-size: calc(1.3rem * var(--hs)); color: var(--accent); pointer-events: none; animation: hm-nudge 1.6s ease-in-out infinite; }
+@keyframes hm-nudge { 0%,100% { translate: 0 0; } 50% { translate: 0 7px; } }
+.hm-conf { position: absolute; width: 8px; height: 12px; border-radius: 2px; pointer-events: none; z-index: 6; animation: hm-pop .85s cubic-bezier(.2,.8,.3,1) forwards; }
+@keyframes hm-pop { to { translate: var(--dx) var(--dy); rotate: var(--r); opacity: 0; } }
+@media (min-width: 920px) { .about-main { padding-right: 150px; } }
+@media (prefers-reduced-motion: reduce) { .hm-hint { animation: none; } .hm-conf { animation-duration: .01s; } }

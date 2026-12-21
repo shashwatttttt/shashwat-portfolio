@@ -1,0 +1,18 @@
+.ab-board { align-self: start; margin-top: 250px; border: 1px solid var(--line2); border-radius: 14px; background: #101418; color: #d7e1d8; box-shadow: var(--shadow); overflow: hidden; rotate: 1.2deg; max-width: 420px; justify-self: center; width: 100%; }
+.ab-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #1b2128; border-bottom: 1px solid #263039; }
+.ab-bar i { width: 10px; height: 10px; border-radius: 50%; background: #ee6a5f; }
+.ab-bar i:nth-child(2) { background: #f5be4f; }
+.ab-bar i:nth-child(3) { background: #61c554; }
+.ab-bar span { margin-left: 8px; font-size: .68rem; color: #7f8c97; }
+.ab-body { padding: 14px 16px 18px; min-height: 250px; font-size: .8rem; line-height: 1.7; }
+.ab-body p { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.ab-ps { color: #61c554; }
+.ab-cmd { color: #f1f5f1; margin-top: 8px !important; }
+.ab-cmd:first-child { margin-top: 0 !important; }
+.ab-out { color: #9fb0a5; padding-left: 14px; }
+.ab-out.hot { color: #f5c542; }
+.ab-caret { display: inline-block; width: 8px; height: 1em; margin: 4px 0 0 14px; vertical-align: text-bottom; background: #61c554; }
+.ab-caret.idle { animation: ab-blink 1.1s steps(1) infinite; }
+@keyframes ab-blink { 50% { opacity: 0; } }
+@media (max-width: 919px) { .ab-board { margin-top: 28px; rotate: 0deg; max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .ab-caret.idle { animation: none; } }

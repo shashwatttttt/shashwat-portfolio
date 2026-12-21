@@ -24,6 +24,8 @@ function Bar({ label, n, of, cls }) {
 export default function LeetCode({ n = 3 }) {
   const [d, setD] = useState(null);
   const [state, setState] = useState('loading'); // loading | live | stale | error
+  const [why, setWhy] = useState('');
+  const [again, setAgain] = useState(0);
 
   useEffect(() => {
     let alive = true;
@@ -33,17 +35,17 @@ export default function LeetCode({ n = 3 }) {
     } catch (_) {}
     const pull = () =>
       fetch('/api/leetcode')
-        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((r) => (r.ok ? r.json() : r.json().catch(() => ({})).then((j) => Promise.reject(j.detail || 'HTTP ' + r.status))))
         .then((j) => {
           if (!alive || !j.days) return;
           setD(j); setState('live');
           try { localStorage.setItem(KEY, JSON.stringify(j)); } catch (_) {}
         })
-        .catch(() => alive && setState((s) => (s === 'stale' ? 'stale' : 'error')));
+        .catch((e) => { if (!alive) return; setWhy(String(e || 'network error')); setState((s) => (s === 'stale' ? 'stale' : 'error')); });
     pull();
     const t = setInterval(() => !document.hidden && pull(), 5 * 60 * 1000);
     return () => { alive = false; clearInterval(t); };
-  }, []);
+  }, [again]);
 
   const profile = ME.links.leetcode;
   return (
@@ -58,8 +60,9 @@ export default function LeetCode({ n = 3 }) {
         {!d && state === 'loading' ? <p className="mono soon">loading your problem-solving log…</p> : null}
         {!d && state === 'error' ? (
           <p className="mono soon">
-            Couldn’t reach LeetCode right now. Make sure your profile is public, then{' '}
-            <a href={profile} target="_blank" rel="noopener noreferrer">open it directly ↗</a>.
+            Couldn’t load LeetCode stats ({why}). Make sure your profile is public.{' '}
+            <button type="button" className="retry" onClick={() => { setState('loading'); setAgain((v) => v + 1); }}>Try again</button>{' '}
+            <a href={profile} target="_blank" rel="noopener noreferrer">Open it directly ↗</a>
           </p>
         ) : null}
 

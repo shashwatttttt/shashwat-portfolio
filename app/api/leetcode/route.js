@@ -24,6 +24,6 @@ export async function GET() {
       headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=1800' },
     });
   } catch (e) {
-    return Response.json({ error: 'leetcode unavailable' }, { status: 502 });
+    return Response.json({ error: 'leetcode unavailable', detail: String((e && e.message) || e).slice(0, 160) }, { status: 502 });
   }
 }

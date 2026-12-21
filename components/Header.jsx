@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import './commandk.css';
 import ThemeToggle from './ThemeToggle';
 import { ME } from '../data/content';
 
@@ -27,6 +28,7 @@ export default function Header() {
         <nav className="nav" aria-label="Sections">
           {LINKS.map(([name, h]) => <a key={h} href={h}>{name}</a>)}
         </nav>
+        <button className="hd-k" onClick={() => window.dispatchEvent(new Event('open-palette'))} aria-label="Search the site or ask a question"><span aria-hidden="true">⌕</span><b>Search</b><kbd>Ctrl K</kbd></button>
         <span className="clock mono" title="Local time in India"><i aria-hidden="true" />{t} IST</span>
         <ThemeToggle />
       </div>

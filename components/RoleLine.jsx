@@ -1,9 +1,10 @@
 'use client';
 import './roleline.css';
+import JellyCount from './JellyCount';
 import { useEffect, useRef, useState } from 'react';
 
 // The role under your name gets "selected" like text in an editor, then swapped for the next one.
-// Underneath: where you are and how many people have visited (read from /api/visit, hidden if unavailable).
+// Underneath: where you are, then a jelly blob showing how many people have visited (read from /api/visit, hidden if unavailable). Play with it!
 export default function RoleLine({ roles, location }) {
   const [i, setI] = useState(0);
   const [sel, setSel] = useState(false);
@@ -32,8 +33,8 @@ export default function RoleLine({ roles, location }) {
       </p>
       <p className="role-meta mono">
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>{location}</span>
-        {views != null ? <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>{views.toLocaleString('en-IN')} views</span> : null}
       </p>
+      {views != null ? <JellyCount count={views} label="visitors" /> : null}
     </div>
   );
 }

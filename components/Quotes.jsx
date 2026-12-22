@@ -3,9 +3,9 @@ import './quotes.css';
 import { useEffect, useRef, useState } from 'react';
 import { QUOTES } from '../data/quotes';
 
-const EVERY = 7000;
+const EVERY = 5500;
 
-// A quote that changes by itself (pauses when you hover). A little "YOU" pill follows your cursor around the card.
+// A quote that changes by itself every few seconds (it only waits while you are using the arrows or dots with the keyboard). A little "YOU" pill follows your cursor around the card.
 export default function Quotes({ n = 7 }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -33,8 +33,8 @@ export default function Quotes({ n = 7 }) {
         <span className="mono aside">lines I keep coming back to</span>
       </div>
 
-      <div className="quote-card" onPointerMove={track} onPointerLeave={() => { setPaused(false); you.current && (you.current.style.opacity = 0); }}
-        onPointerEnter={() => setPaused(true)}
+      <div className="quote-card" onPointerMove={track} onPointerLeave={() => { you.current && (you.current.style.opacity = 0); }}
+        onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
         tabIndex={0} onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); }} aria-roledescription="carousel" aria-label="Quotes">
         <span className="qmark head" aria-hidden="true">“</span>
         <figure key={i} className="q-fig" aria-live={paused ? 'polite' : 'off'}>

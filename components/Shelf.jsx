@@ -3,13 +3,13 @@ import { useState } from 'react';
 import { SHELF } from '../data/shelf';
 
 const hue = (t) => [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 5);
+const GROUPS = [['reading', 'reading now'], ['next', 'up next'], ['done', 'finished']];
 
 function Cover({ b }) {
   const [bad, setBad] = useState(false);
   // Picture at public/shelf/<slug>.webp if you add one, otherwise a drawn book cover.
   return (
     <div className="bk-cover" style={{ '--h': hue(b.title) }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <div className="bk-art" aria-hidden="true"><b className="head">{b.title}</b><span className="mono">{b.by.split(' ').slice(-1)[0]}</span></div>
       {!bad ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -19,28 +19,54 @@ function Cover({ b }) {
   );
 }
 
+function Btn({ href, icon, children }) {
+  return (
+    <a className="bk-btn mono" href={href} target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg>{children}<span aria-hidden="true">↗</span>
+    </a>
+  );
+}
+
 export default function Shelf() {
+  const active = SHELF.filter((b) => b.status === 'reading').length;
   return (
     <section className="wrap sec shelf">
       <a className="mono back" href="/">← back to portfolio</a>
       <p className="mono kicker"><i /> personal library · on my desk</p>
       <h1 className="head big">currently reading</h1>
       <div className="win">
-        <div className="win-bar mono"><i /><i /><i /><span>/shelf · {SHELF.length} active book{SHELF.length === 1 ? '' : 's'}</span></div>
-        <ul className="bk-list">
-          {SHELF.map((b) => (
-            <li key={b.slug} className="bk">
-              <Cover b={b} />
-              <div className="bk-body">
-                <h2 className="bk-t">{b.title}</h2>
-                <p className="mono bk-by">by {b.by}</p>
-                <p className="bk-tags">{b.tags.map((t) => <span key={t} className="mono">{t}</span>)}</p>
-                {b.link ? <a className="chip" href={b.link} target="_blank" rel="noopener noreferrer">Goodreads <span aria-hidden="true">↗</span></a> : null}
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className="win-bar mono"><i /><i /><i /><span>/shelf · {active} active book{active === 1 ? '' : 's'} · {SHELF.length} on the desk</span></div>
+        {GROUPS.map(([st, title]) => {
+          const books = SHELF.filter((b) => (b.status || 'reading') === st);
+          if (!books.length) return null;
+          return (
+            <div key={st} className="bk-group">
+              <h2 className="mono bk-gh"><span>{title}</span><em>{books.length}</em></h2>
+              <ul className="bk-list">
+                {books.map((b) => (
+                  <li key={b.slug} className={`bk ${st}`}>
+                    <Cover b={b} />
+                    <div className="bk-body">
+                      <h3 className="bk-t">{b.title}</h3>
+                      <p className="mono bk-by">by {b.by}</p>
+                      <p className="bk-tags">{b.tags.map((t) => <span key={t} className="mono">{t}</span>)}</p>
+                      {st === 'reading' && typeof b.progress === 'number' ? (
+                        <div className="bk-prog" role="img" aria-label={`${b.progress}% read`}><i style={{ '--p': b.progress + '%' }} /><span className="mono">{b.progress}%</span></div>
+                      ) : null}
+                      <div className="bk-btns">
+                        {b.goodreads ? <Btn href={b.goodreads} icon={<path d="M5 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H5zM19 4h-5v14h5z" />}>Goodreads</Btn> : null}
+                        {b.amazon ? <Btn href={b.amazon} icon={<><path d="M6 6h14l-2 9H8z" /><path d="M6 6 5 3H2" /><circle cx="9" cy="19" r="1.4" /><circle cx="17" cy="19" r="1.4" /></>}>Buy on Amazon</Btn> : null}
+                      </div>
+                    </div>
+                    {st === 'done' ? <span className="bk-stamp head" aria-hidden="true">read ✓</span> : null}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </div>
+      <p className="mono bk-foot">more on the way. the list changes whenever I finish something.</p>
     </section>
   );
 }

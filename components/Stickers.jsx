@@ -1,9 +1,10 @@
 'use client';
 import './stickers.css';
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 // ---- a draggable thing. Stays where you drop it. (spring = swings back, like on a string)
-function Drag({ className = '', style, spring = false, href, label, children, anchor }) {
+function Drag({ className = '', style, spring = false, href, label, children, anchor, onOpen }) {
   const [o, setO] = useState({ x: 0, y: 0 });
   const [dragging, setDragging] = useState(false);
   const st = useRef(null), raf = useRef(0), moved = useRef(false);
@@ -40,16 +41,44 @@ function Drag({ className = '', style, spring = false, href, label, children, an
     <Tag className={`stk ${className}${dragging ? ' grab' : ''}`} href={href} aria-label={label} draggable={false}
       style={{ ...style, translate: `${o.x}px ${o.y}px` }}
       onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
-      onClick={(e) => { if (moved.current) e.preventDefault(); }} onDragStart={(e) => e.preventDefault()}>
+      onClick={(e) => { if (moved.current) e.preventDefault(); else if (onOpen) onOpen(); }} onDragStart={(e) => e.preventDefault()}>
       {anchor ? <i className="string" style={{ height: `calc(${anchor} + ${o.y}px)` }} /> : null}
       {children}
     </Tag>
   );
 }
 
+// Posters are pictures: public/posters/1.webp to 4.webp (portrait, about 600 x 800). Swap in your own, or change the captions here.
+const POSTERS = [
+  { k: 'p1', src: '/posters/1.webp', alt: 'Poster: trust no input.', cap: 'trust no input.', pos: { right: '2.4%', top: '3%', rotate: '4deg' } },
+  { k: 'p2', src: '/posters/2.webp', alt: 'Poster: ship it, then break it.', cap: 'ship it, then break it.', pos: { right: '8.5%', top: '27%', rotate: '-5deg' } },
+  { k: 'p3', src: '/posters/3.webp', alt: 'Poster: a terminal showing 403 beats 200.', cap: '403 > 200.', pos: { right: '2.4%', top: '50%', rotate: '3deg' } },
+  { k: 'p4', src: '/posters/4.webp', alt: 'Poster: vulnerability, find it first.', cap: 'find it first.', pos: { right: '8.5%', top: '73%', rotate: '-3deg' } },
+];
+
+function Lightbox({ p, onClose }) {
+  useEffect(() => {
+    document.body.dataset.modal = '1';
+    const k = (e) => { if (e.key === 'Escape') onClose(); };
+    addEventListener('keydown', k);
+    return () => { delete document.body.dataset.modal; removeEventListener('keydown', k); };
+  }, [onClose]);
+  return createPortal(
+    <div className="lb" role="dialog" aria-modal="true" aria-label={p.alt} onClick={onClose}>
+      <div className="lb-frame" onClick={(e) => e.stopPropagation()}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={p.src} alt={p.alt} />
+        <button type="button" className="lb-x" aria-label="Close" onClick={onClose} autoFocus>×</button>
+      </div>
+    </div>,
+    document.body
+  );
+}
+
 const Tape = () => <i className="tape" aria-hidden="true" />;
 
 export default function Stickers() {
+  const [open, setOpen] = useState(null);
   return (
     <div className="stickers" aria-hidden="false">
       {/* shield + keyhole */}
@@ -82,10 +111,15 @@ export default function Stickers() {
           <path d="M18 40l12 10-12 10" fill="none" stroke="#61c554" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /><path d="M38 62h26" stroke="#e6e6e6" strokeWidth="5" strokeLinecap="round" /></svg>
       </Drag>
 
-      {/* taped posters on the right */}
-      <Drag className="poster p1" style={{ right: '3.5%', top: '12%', rotate: '4deg' }} label="Poster. Drag me."><Tape /><b className="head">trust no input.</b></Drag>
-      <Drag className="poster p2" style={{ right: '9%', top: '37%', rotate: '-5deg' }} label="Poster. Drag me."><Tape /><b className="head">ship it,<br />then break it.</b></Drag>
-      <Drag className="poster p3" style={{ right: '2.5%', top: '60%', rotate: '3deg' }} label="Poster. Drag me."><Tape /><span className="mono">curl -I /admin</span><b className="head">403 &gt; 200.</b></Drag>
+      {/* taped posters on the right. Click one to read it bigger; drag to move it. */}
+      {POSTERS.map((p, i) => (
+        <Drag key={p.k} className={`poster pic ${p.k}`} style={p.pos} label={`${p.alt} Click to open, drag to move.`} onOpen={() => setOpen(i)}>
+          <Tape />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={p.src} alt="" draggable={false} />
+        </Drag>
+      ))}
+      {open != null ? <Lightbox p={POSTERS[open]} onClose={() => setOpen(null)} /> : null}
     </div>
   );
 }

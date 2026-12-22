@@ -40,18 +40,42 @@ export default function MemoryFolder() {
 
   const close = () => { setOpen(false); setTimeout(() => btn.current && btn.current.focus(), 0); };
 
+  const [bad, setBad] = useState({});
+  const [going, setGoing] = useState(false);
+  const peek = MEMORY.photos.slice(0, 3);
+
+  // tilt the folder toward the pointer and keep the "click to view" tag next to it
+  const move = (e) => {
+    const el = btn.current; if (!el) return;
+    const r = el.getBoundingClientRect();
+    const nx = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1), ny = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1);
+    el.style.setProperty('--rx', (-ny * 9).toFixed(2) + 'deg');
+    el.style.setProperty('--ry', (nx * 12).toFixed(2) + 'deg');
+    el.style.setProperty('--tx', (e.clientX - r.left + 16) + 'px');
+    el.style.setProperty('--ty', (e.clientY - r.top + 18) + 'px');
+  };
+  const rest = () => { const el = btn.current; if (!el) return; el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); };
+  const go = () => {
+    if (going) return;
+    setGoing(true); // flap swings fully open and the photos jump out, then the board opens
+    setTimeout(() => { setOpen(true); setGoing(false); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320);
+  };
+
   return (
     <>
-      <button ref={btn} type="button" className={`mf-btn${show ? ' show' : ''}`} onClick={() => setOpen(true)} aria-label="Open memories" tabIndex={show ? 0 : -1}>
-        <svg viewBox="0 0 120 96" aria-hidden="true">
-          <rect x="22" y="14" width="30" height="40" rx="3" fill="#fffdf8" stroke="#0003" transform="rotate(-9 37 34)" />
-          <rect x="44" y="8" width="30" height="40" rx="3" fill="#ffe08a" stroke="#0003" transform="rotate(4 59 28)" />
-          <rect x="66" y="14" width="30" height="40" rx="3" fill="#9cc7ff" stroke="#0003" transform="rotate(11 81 34)" />
-          <path d="M6 26a8 8 0 0 1 8-8h26l10 10h56a8 8 0 0 1 8 8v46a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="#4c9be8" opacity=".0" />
-          <path d="M6 40a8 8 0 0 1 8-8h100a8 8 0 0 1 8 8v42a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="#5aa9f0" />
-          <path d="M6 40a8 8 0 0 1 8-8h100a8 8 0 0 1 8 8v4H6z" fill="#8cc4fa" />
-        </svg>
-        <span className="head">memories</span>
+      <button ref={btn} type="button" className={`mf-btn${show ? ' show' : ''}${going ? ' go' : ''}`} onClick={go} onPointerMove={move} onPointerLeave={rest}
+        aria-label={`Open memories, ${MEMORY.photos.length} photos`} tabIndex={show ? 0 : -1}>
+        <span className="mf-fold" aria-hidden="true">
+          <span className="mf-back"><i className="mf-tab" /></span>
+          {peek.map((p, i) => (
+            <span key={p.src} className={`mf-ph p${i + 1}`}>
+              {!bad[i] && <img src={p.src} alt="" draggable="false" onError={() => setBad((s) => ({ ...s, [i]: true }))} />}
+            </span>
+          ))}
+          <span className="mf-front"><i className="mf-shine" /></span>
+        </span>
+        <span className="mf-label"><b className="head">memories</b><em className="mono">{MEMORY.photos.length} photos · songs inside</em></span>
+        <span className="mf-tip mono" aria-hidden="true">click to view memories</span>
       </button>
       {open ? <Board onClose={close} /> : null}
     </>
@@ -201,7 +225,7 @@ function Board({ onClose }) {
           <button type="button" className="mb-rand mono" onClick={surprise}>surprise me ✦</button>
           <button type="button" className="ic" onClick={() => step(1)} aria-label="Next memory"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
         </span>
-        <span className="mono mb-song">{cur ? `♪ ${cur.song.title} · ${cur.song.artist} · ${cur.song.license}` : 'nothing playing yet'}</span>
+        <span className="mono mb-song">{cur ? '♪ ' + [cur.song.title, cur.song.artist, cur.song.license].filter(Boolean).join(' · ') : 'nothing playing yet'}</span>
       </footer>
       <audio ref={audio} preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
     </div>

@@ -10,6 +10,14 @@
 // Thumbnail: put public/experiments/<slug>.webp (square, ~160px is plenty). Without one, a drawn letter shows.
 export const EXPERIMENTS = [
   {
+    slug: 'type-play',
+    title: 'Type Play',
+    desc: 'My name as physics toys. Push, drag and throw the letters; each one hides a sticker. Four modes, with sound.',
+    tag: 'physics',
+    page: true,
+    date: '2026-12-21',
+  },
+  {
     slug: 'memory-box',
     title: 'Memory Box',
     desc: 'Photos and songs hanging on strings. Drag one to the middle.',

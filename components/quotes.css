@@ -11,7 +11,7 @@
 .q-dots button { position: relative; width: 8px; height: 8px; padding: 0; border-radius: 99px; border: 0; background: var(--line2); overflow: hidden; transition: width .35s, background .2s; }
 .q-dots button:hover { background: var(--mut); }
 .q-dots button.on { width: 38px; }
-.q-dots s { position: absolute; inset: 0; background: var(--accent); transform-origin: left; animation: q-prog 7s linear both; }
+.q-dots s { position: absolute; inset: 0; background: var(--accent); transform-origin: left; animation: q-prog 5.5s linear both; }
 .q-dots s.hold { animation-play-state: paused; }
 @keyframes q-prog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .you { position: absolute; left: 0; top: 0; z-index: 3; padding: 4px 11px; border-radius: 10px; font-weight: 700; font-size: .72rem; letter-spacing: .06em; pointer-events: none;

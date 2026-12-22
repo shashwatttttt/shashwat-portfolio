@@ -8,3 +8,12 @@
 @keyframes hm-pop { to { translate: var(--dx) var(--dy); rotate: var(--r); opacity: 0; } }
 @media (min-width: 920px) { .about-main { padding-right: 150px; } }
 @media (prefers-reduced-motion: reduce) { .hm-hint { animation: none; } .hm-conf { animation-duration: .01s; } }
+
+/* status comes from the server: hidden until it is known (so it never flashes the wrong word), and a busy sign looks greyed out */
+.hm-sign.wait { opacity: 0; }
+.hm-sign { transition: opacity .35s; }
+.hm-sign.busy { border-style: dashed; }
+.hm-sign.busy .hm-text { color: var(--mut); }
+.hm-sign.nope { animation: hm-nope .42s; }
+@keyframes hm-nope { 20% { translate: -5px 0; } 40% { translate: 5px 0; } 60% { translate: -3px 0; } 80% { translate: 3px 0; } }
+.status.busy i { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; animation: none; }

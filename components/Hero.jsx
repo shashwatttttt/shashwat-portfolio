@@ -11,7 +11,9 @@ function Doodles() {
     </div>
   );
 }
+import './hero.css';
 import RoleLine from './RoleLine';
+import HireStatus from './HireStatus';
 import { ROLES } from '../data/roles';
 import { ME } from '../data/content';
 
@@ -32,27 +34,51 @@ function Link({ href, children }) {
   );
 }
 
-// One centred column: photo, name, role, a short intro and your links.
+// "hey, i’m Shashwat Tiwari" typed out letter by letter (pure CSS, so the full text is there for search engines and screen readers).
+function Typed({ parts }) {
+  let i = 0;
+  const label = parts.map((p) => p.t).join('');
+  return (
+    <h1 className="head big typed" aria-label={label} style={{ '--n': label.length }}>
+      {parts.map((p, k) => {
+        const words = p.t.split(' ').map((w, wi, arr) => [
+          <span key={'w' + wi} className="tw" aria-hidden="true">
+            {[...w].map((c) => <span key={i} className="ch" style={{ '--i': i++ }}>{c}</span>)}
+          </span>,
+          wi < arr.length - 1 ? (i++, ' ') : null,
+        ]);
+        return p.mark ? <mark key={k}>{words}</mark> : <span key={k}>{words}</span>;
+      })}
+    </h1>
+  );
+}
+
+// Two columns: a big taped photo on the left; status, name, role, intro and your links on the right.
 export default function Hero() {
   const L = ME.links;
   const initials = ME.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
   return (
-    <section className="hero" id="top">
+    <section className="hero hero2" id="top">
       <Doodles />
-      <Avatar initials={initials} />
-      <p className="mono status"><i /> open to AI security roles</p>
-      <h1 className="head big">
-        hey, i’m <mark>{ME.name}</mark>
-      </h1>
-      <RoleLine roles={ROLES} location={ME.location} />
-      <p className="hand head">{ME.tagline}</p>
-      <p className="lead"><Marked text={ME.intro} /></p>
-      <div className="chips">
-        <Link href={L.github}>GitHub</Link>
-        <Link href={L.leetcode}>LeetCode</Link>
-        <Link href={L.linkedin}>LinkedIn</Link>
-        <Link href={L.email ? `mailto:${L.email}` : ''}>Email</Link>
-        <Link href={L.resume}>Résumé</Link>
+      <div className="h2-grid">
+        <div className="h2-photo">
+          <Avatar initials={initials} />
+          <span className="h2-stamp head" aria-hidden="true">based in<br />{ME.location.split(',')[0]}</span>
+        </div>
+        <div className="h2-text">
+          <HireStatus />
+          <Typed parts={[{ t: 'hey, i’m ' }, { t: ME.name, mark: true }]} />
+          <RoleLine roles={ROLES} location={ME.location} />
+          <p className="hand head">{ME.tagline}</p>
+          <p className="lead"><Marked text={ME.intro} /></p>
+          <div className="chips">
+            <Link href={L.github}>GitHub</Link>
+            <Link href={L.leetcode}>LeetCode</Link>
+            <Link href={L.linkedin}>LinkedIn</Link>
+            <Link href={L.email ? `mailto:${L.email}` : ''}>Email</Link>
+            <Link href={L.resume}>Résumé</Link>
+          </div>
+        </div>
       </div>
       <p className="mono tip">psst: hold the left mouse button and move to draw. press P to put the pencil away.</p>
       <a className="cue mono" href="#about" aria-label="Scroll to About">scroll ↓</a>

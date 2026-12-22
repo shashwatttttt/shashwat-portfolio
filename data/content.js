@@ -23,14 +23,14 @@ export const ME = {
   links: {
     github: 'https://github.com/shashwatttttt',
     leetcode: 'https://leetcode.com/u/tshashwat568/',
-    linkedin: 'https://www.linkedin.com/in/shashwatt-tiwari/',
-    email: 'tshashwat568@gmail.com',
+    linkedin: '', // TODO paste your LinkedIn URL
+    email: '', // TODO paste your email address
     resume: '', // TODO later: put resume.pdf in /public and use '/resume.pdf'
   },
 };
 
 export const PROJECTS = [
-  { title: 'XploitArena', tags: ['security', 'fullstack'], live: 'https://xploitarena.ai', featured: true,
+  { title: 'XploitArena', tags: ['security', 'fullstack'], live: 'https://xploitarena.ai',
     stack: ['React', 'NestJS', 'Prisma', 'BullMQ'],
     text: 'Crowdsourced security platform: bug bounty, disclosure programs, a triage console with a CVSS 3.1 calculator, payouts and background jobs.' },
   { title: 'AI Security Lab', tags: ['ai', 'security'], wip: true,
@@ -51,20 +51,20 @@ export const PROJECTS = [
 ];
 
 export const EXPERIENCE = [
-  { role: 'Founder & Lead Engineer', org: 'XploitArena', url: 'https://xploitarena.ai', when: 'Present',
+  { role: 'Founder & Lead Engineer', org: 'XploitArena', url: 'https://xploitarena.ai', when: 'Aug 2025 – Present',
     points: [
       'Sole founder and lead engineer of a crowdsourced security platform: bug bounty, disclosure, private pentests and CTFs.',
       'Built the triage console (CVSS 3.1, duplicate detection, claim and release flows, SLA tracking).',
       'NestJS and Prisma backend with 20+ endpoints, JWT and refresh tokens, payments and bounty payouts.',
       'Production hardening: security headers, rate limiting, structured logging, health checks, Redis and BullMQ jobs.',
     ] },
-  { role: 'Application Security Engineer & Full-Stack Developer', org: 'HackersVilla CyberSecurity', url: 'https://hackersvilla.xyz', when: '', // TODO dates
+  { role: 'Application Security Engineer & Full-Stack Developer', org: 'HackersVilla CyberSecurity', url: 'https://hackersvilla.xyz', when: '2023 – 2025',
     points: [
       'Built the training platform end to end: site, course catalogue, learner login, certification and internship flows.',
       'Shipped “HV Bot”, an AI assistant that helps learners in Hinglish.',
       'Penetration testing across fintech, healthcare and e-commerce engagements.',
     ] },
-  { role: 'Technical Trainer', org: 'upGrad', url: 'https://www.upgrad.com', when: '', // TODO dates
+  { role: 'Technical Trainer', org: 'upGrad', url: 'https://www.upgrad.com', when: '2022',
     points: ['Trained and mentored learners, turning complex material into clear, practical guidance.'] },
 ];
 

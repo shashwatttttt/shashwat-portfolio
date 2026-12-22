@@ -1,26 +1,24 @@
 'use client';
 import './hireme.css';
 import { useEffect, useRef, useState } from 'react';
+import useHire from './useHire';
 
 // A stretchy "HIRE ME" sign on an elastic cord. Grab it anywhere and pull: the cord stretches (and goes red),
-// let go and it boings back. A plain click switches it on or off (lit = open to work). Always draggable,
-// even with "reduce motion" turned on (that setting only softens the bounce).
+// let go and it boings back. Visitors can play with it but cannot change it: HIRE ME (lit) or BUSY is set by you
+// from /admin and stored on the server. Always draggable, even with "reduce motion" turned on (that only softens the bounce).
 export default function HireMe() {
   const zone = useRef(null), sign = useRef(null), cord = useRef(null), knot = useRef(null);
-  const toggleRef = useRef(null);
-  const [lit, setLit] = useState(true);
+  const hire = useHire();
+  const lit = !hire || hire.open;
   const [touched, setTouched] = useState(false);
+  const prev = useRef(null);
 
+  // a little confetti when the sign lights up (only when it changes while you are looking, not on first load)
   useEffect(() => {
-    try { if (localStorage.getItem('hire-lit') === '0') setLit(false); } catch (_) {}
-  }, []);
-
-  toggleRef.current = () =>
-    setLit((l) => {
-      try { localStorage.setItem('hire-lit', l ? '0' : '1'); } catch (_) {}
-      if (!l) burst();            // switching ON: little confetti pop
-      return !l;
-    });
+    if (!hire) return;
+    if (prev.current === false && hire.open) burst();
+    prev.current = hire.open;
+  }, [hire]);
 
   function burst() {
     const z = zone.current, s = sign.current; if (!z || !s) return;
@@ -108,7 +106,7 @@ export default function HireMe() {
     const up = () => {
       if (!drag) return;
       drag = false; s.classList.remove('grab');
-      if (moved < 6) toggleRef.current();
+      if (moved < 6) { s.classList.add('nope'); setTimeout(() => s.classList.remove('nope'), 420); }
     };
     const cancel = () => { drag = false; s.classList.remove('grab'); };
     s.addEventListener('pointerdown', down);
@@ -132,15 +130,13 @@ export default function HireMe() {
       <svg className="hm-thread" aria-hidden="true"><path ref={cord} /><circle ref={knot} r="5" /></svg>
       <div
         ref={sign}
-        className={`hm-sign${lit ? ' on' : ''}`}
-        role="switch"
-        aria-checked={lit}
-        aria-label="Open to work. Drag to stretch, click to switch."
+        className={`hm-sign${lit ? ' on' : ' busy'}${hire ? '' : ' wait'}`}
+        role="img"
+        aria-label={lit ? 'HIRE ME: open to work. Drag to stretch.' : `BUSY: currently not taking new roles.${hire && hire.note ? ' ' + hire.note : ''}`}
         tabIndex={0}
-        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleRef.current(); } }}
       >
-        <span className="hm-text head">HIRE ME</span>
-        <small className="mono">{lit ? 'open to work' : 'currently busy'}</small>
+        <span className="hm-text head">{lit ? 'HIRE ME' : 'BUSY'}</span>
+        <small className="mono">{lit ? 'open to work' : (hire && hire.note) || 'currently busy'}</small>
       </div>
       {!touched ? <span className="hm-hint head" aria-hidden="true">pull me!</span> : null}
     </div>

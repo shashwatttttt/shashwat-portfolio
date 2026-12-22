@@ -21,3 +21,19 @@
 .p3 .tape { background: color-mix(in srgb, #ff9fb3 78%, transparent); }
 
 @media (max-width: 1180px), (hover: none) { .stickers { display: none; } }
+
+/* posters are pictures: a taped print on the wall, a big framed view when clicked */
+.poster.pic { width: 124px; padding: 0; background: #fff; border: 5px solid #fbf7ea; border-bottom-width: 5px; box-shadow: 0 9px 20px #0005; cursor: pointer; line-height: 0; }
+.poster.pic img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.poster.pic:hover { box-shadow: 0 14px 28px #0006; z-index: 4; }
+.poster.pic .tape { z-index: 1; line-height: 0; }
+.p4 .tape { rotate: -6deg; background: color-mix(in srgb, #b6e3a8 80%, transparent); }
+@media (max-width: 1400px) { .poster.pic { width: 104px; } }
+.lb { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 24px; background: color-mix(in srgb, var(--bg) 55%, #000b); backdrop-filter: blur(10px); animation: lb-in .25s both; }
+@keyframes lb-in { from { opacity: 0; } }
+.lb-frame { position: relative; line-height: 0; border: 7px solid #0b0b0d; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px #fff2, 0 30px 80px #000c; animation: lb-pop .4s cubic-bezier(.3,1.4,.5,1) both; }
+.lb-frame img { display: block; max-height: min(84vh, 860px); max-width: min(90vw, 640px); width: auto; height: auto; }
+.lb-x { position: absolute; right: 10px; top: 10px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #c5222a; color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px #0008; transition: transform .2s, background .2s; }
+.lb-x:hover { transform: scale(1.1) rotate(90deg); background: #e0323a; }
+@keyframes lb-pop { from { opacity: 0; transform: scale(.82) translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .lb, .lb-frame { animation: none; } .lb-x:hover { transform: none; } }

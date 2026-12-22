@@ -1,0 +1,32 @@
+.sf-wrap { width: min(1060px, 100% - 32px); margin: 70px auto 48px; position: relative; z-index: 1; }
+.sf-card { position: relative; overflow: hidden; border-radius: 30px; padding: clamp(24px, 4vw, 48px); display: grid; gap: clamp(28px, 5vw, 56px);
+  border: 1px solid var(--line2); box-shadow: var(--shadow);
+  background: radial-gradient(900px 340px at 90% 0%, color-mix(in srgb, var(--hl) 14%, transparent), transparent 70%), color-mix(in srgb, var(--ink) 5%, var(--paper)); }
+.sf-quote { margin: 0; display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: start; }
+.sf-qm { width: 34px; margin-top: 8px; fill: var(--hl); opacity: .85; }
+.sf-quote blockquote { margin: 0; font-size: calc(clamp(1.5rem, 3.4vw, 2.3rem) * var(--hs)); line-height: 1.22; }
+.sf-quote figcaption { grid-column: 2; margin-top: 12px; display: flex; align-items: center; gap: 12px; font-size: calc(1.3rem * var(--hs)); color: var(--mut); }
+.sf-quote figcaption i { width: 64px; height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--hl) 65%, transparent); }
+.sf-touch { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 32px; }
+.sf-touch > div:first-child { max-width: 30rem; }
+.sf-kick { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mut); }
+.sf-h { font-size: calc(clamp(2rem, 4.4vw, 3rem) * var(--hs)); line-height: 1.02; margin: 6px 0 14px; }
+.sf-p { color: color-mix(in srgb, var(--ink) 78%, transparent); line-height: 1.55; }
+.sf-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.sf-btn { display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px; border-radius: 999px; font-size: .86rem; font-weight: 600; border: 1px solid var(--line2); background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); transition: translate .2s, opacity .2s; }
+.sf-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sf-btn:hover { translate: 0 -3px; }
+.sf-btn.solid { background: #fff; color: #111; border-color: #fff; }
+.sf-btn.off { opacity: .6; border-style: dashed; }
+.sf-find { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.sf-fl { font-size: calc(1.2rem * var(--hs)); color: var(--mut); margin-right: 6px; }
+.sf-chip { padding: 7px 14px; border-radius: 10px; font-size: .78rem; background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); transition: background .2s, translate .2s; }
+a.sf-chip:hover { background: color-mix(in srgb, var(--ink) 14%, transparent); translate: 0 -2px; }
+.sf-chip.off { color: var(--mut); border: 1px dashed var(--line2); background: none; }
+.sf-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; font-size: .74rem; color: var(--mut); }
+.sf-base b { font-size: calc(1.25rem * var(--hs)); color: var(--ink); font-weight: 600; }
+.sf-top { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line2); background: none; color: var(--ink); font-size: .74rem; cursor: pointer; transition: background .2s; }
+.sf-top:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+/* the page already ends with this card, so hide the small site footer under it */
+body:has(.shelf-end) .foot { display: none; }
+@media (max-width: 640px) { .sf-quote { grid-template-columns: 1fr; } .sf-qm { width: 26px; } .sf-quote figcaption { grid-column: 1; } .sf-btn { width: 100%; justify-content: center; } }

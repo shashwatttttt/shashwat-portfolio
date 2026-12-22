@@ -52,7 +52,7 @@ export default function Experiments({ n = 4 }) {
         {EXPERIMENTS.map((e) => <li key={e.slug}><Row e={e} /></li>)}
         <li>
           <div className="ex-row off next">
-            <span className="ex-thumb"><b className="head" aria-hidden="true">?</b></span>
+            <Thumb e={{ title: 'Next experiment', slug: 'next' }} />
             <span className="ex-main"><b className="ex-t">Next experiment</b><span className="ex-d">cooking<i className="dots" aria-hidden="true"><s /><s /><s /></i></span></span>
             <span className="ex-tag mono">soon</span>
           </div>

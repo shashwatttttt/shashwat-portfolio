@@ -1,22 +1,30 @@
-// The memory folder. ONE folder, many photos. Drag a photo to the middle (or click it) and its song plays.
+// The memory folder: 9 photos, each with a song. Drag a photo to the middle (or click it) and its song plays.
 //
-// To use your own:
-//   1. Put photos and songs in  public/memories/   (any sub-folder is fine).
-//   2. Edit the list below. Every photo has its own song. `src` paths start with /memories/...
-//   Keep photos under ~300 KB and songs under ~3 MB. Only use music you own or that is free to use (credit it in `artist`).
+// HOW TO USE YOUR OWN
+//   Photos: save 9 pictures as  public/memories/1.webp ... 9.webp  (jpg/png also fine: just change the extension below).
+//           Square-ish works best, under ~300 KB each.
+//   Song:   save your song as   public/memories/song.mp3   (under ~3 MB). By default EVERY photo plays this song.
+//   Different song for one photo? Save it as public/memories/3.mp3 (say) and add  { src: '/memories/3.mp3', title: 'Name' }  as the last
+//           argument of that photo's line below.
+//   Captions: change the words in quotes. Only use music you own or that is free to use, and credit it in `artist`.
 //
-// The sample photos are placeholder illustrations and the songs were generated for this site (CC0). Replace them with yours.
+// The sample photos are placeholder pictures and the sample song was generated for this site (CC0). Replace them with yours.
 
-const gen = 'Generated for this site';
+const SONG = { src: '/memories/song.mp3', title: 'My song', artist: 'Generated for this site' };
+
+const photo = (n, caption, alt, song = SONG) => ({ src: `/memories/${n}.webp`, alt, caption, song });
 
 export const MEMORY = {
   title: 'Memories',
   photos: [
-    { src: '/memories/hills/1.webp',  alt: 'Misty blue mountains at dawn', caption: 'first light',        song: { src: '/memories/hills/song.mp3',  title: 'Morning Hills', artist: gen, license: 'CC0' } },
-    { src: '/memories/golden/1.webp', alt: 'Warm golden evening sky',      caption: 'golden hour',        song: { src: '/memories/golden/song.mp3', title: 'Golden Hour',   artist: gen, license: 'CC0' } },
-    { src: '/memories/night/1.webp',  alt: 'City lights at night',         caption: 'night lights',       song: { src: '/memories/night/song.mp3',  title: 'Night Lights',  artist: gen, license: 'CC0' } },
-    { src: '/memories/ocean/1.webp',  alt: 'Calm ocean waves',             caption: 'ocean drift',        song: { src: '/memories/ocean/song.mp3',  title: 'Ocean Drift',   artist: gen, license: 'CC0' } },
-    { src: '/memories/hills/3.webp',  alt: 'Sunset over purple ridges',    caption: 'last light',         song: { src: '/memories/hills/song.mp3',  title: 'Morning Hills', artist: gen, license: 'CC0' } },
-    { src: '/memories/night/2.webp',  alt: 'Lit window in a dark street',  caption: 'the quiet part',     song: { src: '/memories/night/song.mp3',  title: 'Night Lights',  artist: gen, license: 'CC0' } },
+    photo(1, 'first light', 'Misty blue mountains at dawn'),
+    photo(2, 'the long way home', 'Hills fading into the haze'),
+    photo(3, 'last light', 'Sunset over purple ridges'),
+    photo(4, 'golden hour', 'Warm golden evening sky'),
+    photo(5, 'slow evening', 'Soft light settling over the day'),
+    photo(6, 'sun going down', 'Sun low on the horizon'),
+    photo(7, 'ocean drift', 'Calm ocean waves'),
+    photo(8, 'salt air', 'Waves rolling toward the shore'),
+    photo(9, 'quiet water', 'Still water at dusk'),
   ],
 };

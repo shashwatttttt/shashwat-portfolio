@@ -33,3 +33,14 @@
 .adm-item time { margin-left: auto; font-size: .68rem; color: var(--mut); }
 .adm-item p { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (max-width: 800px) { .notes-grid { grid-template-columns: 1fr; gap: 24px; } }
+
+/* admin: the HIRE ME / BUSY switch */
+.adm-status { border: 1px solid var(--line2); border-radius: 14px; padding: 18px 20px; background: var(--paper); margin-bottom: 22px; max-width: 560px; display: grid; gap: 12px; }
+.adm-status h3 { font-size: calc(1.5rem * var(--hs)); line-height: 1; color: var(--accent); }
+.adm-status p { font-size: .82rem; color: var(--mut); }
+.adm-status b.on { color: #4ade80; } .adm-status b.off { color: #f59e0b; }
+.adm-note { width: 100%; font: 400 .92rem var(--f-sans), sans-serif; color: var(--ink); background: var(--bg); border: 1px solid var(--line2); border-radius: 10px; padding: 9px 12px; }
+.adm-note:focus { outline: none; border-color: var(--accent); }
+.adm-btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.adm-btns .adm-note { flex: 1 1 200px; width: auto; }
+.adm-btns button:disabled { opacity: .5; cursor: wait; }

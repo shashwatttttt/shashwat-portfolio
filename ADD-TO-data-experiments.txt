@@ -1,0 +1,10 @@
+Paste this at the TOP of the EXPERIMENTS list in data/experiments.js (just after the line  export const EXPERIMENTS = [ ):
+
+  {
+    slug: 'prompt-injection',
+    title: 'Prompt Injection Lab',
+    desc: 'Talk VaultBot into giving up its passphrase. Five levels, each with a stronger defence.',
+    tag: 'AI security',
+    page: true,
+    date: '2026-12-23',
+  },

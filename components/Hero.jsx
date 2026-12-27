@@ -14,6 +14,7 @@ function Doodles() {
 import './hero.css';
 import RoleLine from './RoleLine';
 import HireStatus from './HireStatus';
+import HeroInk from './HeroInk';
 import { ROLES } from '../data/roles';
 import { ME } from '../data/content';
 
@@ -59,6 +60,9 @@ export default function Hero() {
   const initials = ME.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
   return (
     <section className="hero hero2" id="top">
+      {/* without JavaScript the highlights are plain backgrounds; with it, a pencil writes them in (HeroInk) */}
+      <noscript><style>{`.hero2 mark{background:color-mix(in srgb,var(--hl) 60%,transparent)!important}`}</style></noscript>
+      <HeroInk />
       <Doodles />
       <div className="h2-grid">
         <div className="h2-photo">

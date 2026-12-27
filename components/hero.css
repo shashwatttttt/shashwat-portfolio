@@ -35,3 +35,14 @@
   .h2-stamp { right: -34px; bottom: -14px; }
   .hero2 .dd-note { display: none; }
 }
+
+/* ---- highlights written by a pencil (HeroInk draws these) ---- */
+.h2-text { position: relative; }
+.hero2 mark { background: none !important; animation: none !important; }
+.hero2 .lead mark { --ink: color-mix(in srgb, var(--hl) 70%, transparent); }
+.hero2 .lead mark.k1 { --ink: color-mix(in srgb, #38bdf8 32%, transparent); }
+.hero2 .lead mark.k2 { --ink: color-mix(in srgb, var(--accent) 28%, transparent); }
+.ink-layer { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.h2-text > *:not(.ink-layer):not(.ink-pencil) { position: relative; z-index: 1; }
+.ink { position: absolute; transform-origin: 0 50%; border-radius: 4px; will-change: transform; }
+.ink-pencil { position: absolute; left: 0; top: 0; width: 40px; height: 40px; pointer-events: none; z-index: 3; opacity: 0; filter: drop-shadow(0 3px 2px #0006); }

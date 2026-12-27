@@ -12,7 +12,10 @@
 .h2-text .roleline { justify-items: start; }
 .h2-text .role-meta { justify-content: flex-start; }
 .h2-text .jelly { margin-left: 0; }
-.h2-text .lead { margin: 16px 0 0; max-width: 32rem; }
+.h2-text .lead { margin: 16px 0 0; max-width: 32rem; width: 100%; display: block !important; columns: auto !important; column-count: 1 !important; white-space: normal; text-align: left; }
+.h2-text .lead mark, .h2-text .lead .tw { display: inline !important; }
+.h2-text .lead .tw { display: inline-block !important; }
+.h2-text .lead mark { padding: 0; margin: 0; background: none; }
 .h2-text .chips { justify-content: flex-start; }
 .hero2 .tip { text-align: center; }
 .hero2 .dd-note { display: none; }

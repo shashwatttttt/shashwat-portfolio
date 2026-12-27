@@ -17,14 +17,12 @@
 .hero2 .tip { text-align: center; }
 .hero2 .dd-note { display: none; }
 
-/* the name types itself out, one letter at a time */
+/* the intro is written by a pencil (HeroWrite). Until it is, these are hidden; if JavaScript never runs they show by themselves after 8s */
 .tw { display: inline-block; white-space: nowrap; }
-.typed .ch { opacity: 0; animation: ch-in .01s forwards; animation-delay: calc(var(--i) * 55ms + 250ms); }
-@keyframes ch-in { to { opacity: 1; } }
-.typed::after { content: ''; display: inline-block; width: .07em; height: .82em; margin-left: .12em; vertical-align: -.06em; background: var(--accent); opacity: 0;
-  animation: ch-caret 1s steps(1) infinite; animation-delay: calc(var(--n) * 55ms + 250ms); }
-@keyframes ch-caret { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .typed .ch { opacity: 1; animation: none; } .typed::after { display: none; } }
+.hero2 .wr, .hero2 .typed .ch { opacity: 0; animation: wr-show 0s 8s forwards; }
+.hero2.wr-ctl .wr, .hero2.wr-ctl .typed .ch { animation: none; }
+@keyframes wr-show { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hero2 .wr, .hero2 .typed .ch { opacity: 1; animation: none; } }
 
 @media (max-width: 800px) {
   .h2-grid { grid-template-columns: 1fr; gap: 26px; }

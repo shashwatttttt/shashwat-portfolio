@@ -16,6 +16,10 @@ const serif = Fraunces({ subsets: ['latin'], variable: '--f-serif' });
 const hand = Caveat({ subsets: ['latin'], variable: '--f-hand' });
 
 export const metadata = {
+  icons: {
+  icon: [{ url: '/favicon.ico?v=2', sizes: 'any' }, { url: '/icon.png?v=2', type: 'image/png', sizes: '512x512' }],
+  apple: '/apple-icon.png?v=2',
+},
   title: 'Shashwat Tiwari · AI Security Engineer',
   description: 'AI and application security engineer. I build it, then I try to break it.',
 };

@@ -14,7 +14,7 @@ function Doodles() {
 import './hero.css';
 import RoleLine from './RoleLine';
 import HireStatus from './HireStatus';
-import HeroInk from './HeroInk';
+import HeroWrite from './HeroWrite';
 import { ROLES } from '../data/roles';
 import { ME } from '../data/content';
 
@@ -60,9 +60,9 @@ export default function Hero() {
   const initials = ME.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
   return (
     <section className="hero hero2" id="top">
-      {/* without JavaScript the highlights are plain backgrounds; with it, a pencil writes them in (HeroInk) */}
-      <noscript><style>{`.hero2 mark{background:color-mix(in srgb,var(--hl) 60%,transparent)!important}`}</style></noscript>
-      <HeroInk />
+      {/* with JavaScript a pencil writes this intro out (HeroWrite); without it, everything is simply shown */}
+      <noscript><style>{`.hero2 .wr,.hero2 .typed .ch{opacity:1!important;animation:none!important}.hero2 mark{background:color-mix(in srgb,var(--hl) 60%,transparent)!important}`}</style></noscript>
+      <HeroWrite />
       <Doodles />
       <div className="h2-grid">
         <div className="h2-photo">
@@ -72,10 +72,10 @@ export default function Hero() {
         <div className="h2-text">
           <HireStatus />
           <Typed parts={[{ t: 'hey, i’m ' }, { t: ME.name, mark: true }]} />
-          <RoleLine roles={ROLES} location={ME.location} />
-          <p className="hand head">{ME.tagline}</p>
-          <p className="lead"><Marked text={ME.intro} /></p>
-          <div className="chips">
+          <div className="wr h2-role"><RoleLine roles={ROLES} location={ME.location} /></div>
+          <p className="hand head wr">{ME.tagline}</p>
+          <p className="lead wr"><Marked text={ME.intro} /></p>
+          <div className="chips wr">
             <Link href={L.github}>GitHub</Link>
             <Link href={L.leetcode}>LeetCode</Link>
             <Link href={L.linkedin}>LinkedIn</Link>

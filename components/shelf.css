@@ -57,3 +57,7 @@
 .bk-foot { margin-top: 22px; text-align: center; font-size: .72rem; color: var(--mut); }
 @media (max-width: 560px) { .bk-gh { padding: 12px 18px 0; } .bk-stamp { display: none; } }
 @media (prefers-reduced-motion: reduce) { .bk-prog i::after { animation: none; } }
+
+/* reading progress bars are removed; a missing cover picture is fully hidden (no broken-image icon) */
+.bk-prog { display: none !important; }
+.bk-cover img { text-indent: -9999px; overflow: hidden; }

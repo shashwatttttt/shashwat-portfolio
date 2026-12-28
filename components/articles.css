@@ -45,3 +45,35 @@
 
 .ar-more { display: inline-block; margin-top: 14px; font-size: .82rem; color: var(--accent); }
 @media (max-width: 600px) { .ar-card { grid-template-columns: 1fr; } .ar-card img, .ar-noimg { height: 160px; } .ar-h1 { font-size: 1.9rem; } }
+
+/* ---- writeups as photo cards hanging from a string of lights ---- */
+.ar-wide { width: min(1060px, 100% - 40px); }
+.wl-hang { position: relative; padding-top: 58px; }
+.wl-lights { position: absolute; top: 0; left: -2%; right: -2%; height: 40px; display: flex; justify-content: space-between; align-items: flex-start; z-index: 2; pointer-events: none; }
+.wl-lights::before { content: ''; position: absolute; left: 0; right: 0; top: 2px; height: 22px; border-bottom: 2px dashed color-mix(in srgb, var(--mut) 70%, transparent); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+.wl-lights i { position: relative; width: 12px; height: 17px; margin-top: var(--y); border-radius: 50% 50% 55% 55%; background: var(--c); box-shadow: 0 0 12px 2px var(--c); animation: wl-tw 2.6s ease-in-out var(--d) infinite; }
+.wl-lights i::before { content: ''; position: absolute; left: 50%; top: -6px; width: 6px; height: 7px; translate: -50% 0; background: #5a5347; border-radius: 2px 2px 0 0; }
+@keyframes wl-tw { 50% { opacity: .55; box-shadow: 0 0 5px 0 var(--c); } }
+
+.wl-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; align-items: start; }
+.wl-card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 14px 14px 16px; border-radius: 20px; background: color-mix(in srgb, var(--ink) 7%, var(--paper)); border: 1px solid var(--line2); box-shadow: 0 12px 26px #0003; color: var(--ink);
+  transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), box-shadow .3s; transform-origin: 50% -40px; margin-top: 36px; }
+.wl-card::before { content: ''; position: absolute; left: 50%; top: -38px; width: 2px; height: 38px; background: color-mix(in srgb, var(--mut) 80%, transparent); }
+.wl-clip { position: absolute; left: 50%; top: -12px; translate: -50% 0; width: 12px; height: 24px; background: linear-gradient(90deg, #b9824a, #d9a566 50%, #a8713c); border-radius: 3px; box-shadow: 0 2px 4px #0004; }
+.wl-row .wl-card:nth-child(3n+2) { margin-top: 52px; }
+.wl-card:hover { transform: rotate(-1.6deg) translateY(2px); box-shadow: 0 18px 34px #0004; }
+.wl-row .wl-card:nth-child(3n+2):hover { transform: rotate(1.6deg) translateY(2px); }
+.wl-pic { position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, #34527a, #6b3f7a); margin-bottom: 8px; border: 1px solid #0003; }
+.wl-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .3s; }
+.wl-letter { position: absolute; inset: 0; display: grid; place-items: center; font-size: 3.4rem; color: #fff8; }
+.wl-badge { position: absolute; top: 24px; right: 24px; font-size: .64rem; padding: 4px 10px; border-radius: 99px; background: #0009; color: #fff; backdrop-filter: blur(3px); border: 1px solid #fff2; z-index: 2; }
+.wl-t { font-size: calc(1.4rem * var(--hs)); line-height: 1.15; margin-top: 4px; }
+.wl-card:hover .wl-t { color: var(--accent); }
+.wl-meta { color: var(--mut); font-size: .7rem; }
+.wl-s { color: var(--mut); font-size: .88rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; margin-top: 4px; }
+.wl-foot { margin-top: auto; padding-top: 16px; display: flex; justify-content: space-between; align-items: center; color: var(--mut); font-size: .62rem; letter-spacing: .08em; }
+.wl-go { font-size: .74rem; letter-spacing: 0; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line2); color: var(--ink); }
+.wl-card:hover .wl-go { background: var(--accent); color: #1b1a17; border-color: transparent; }
+.wl-all { margin-top: 26px; text-align: center; } .wl-all a { color: var(--accent); font-size: .82rem; }
+@media (max-width: 900px) { .wl-row { grid-template-columns: 1fr 1fr; } .wl-row .wl-card:nth-child(3n+2) { margin-top: 36px; } .wl-row .wl-card:nth-child(even) { margin-top: 52px; } }
+@media (max-width: 600px) { .wl-row { grid-template-columns: 1fr; } .wl-row .wl-card, .wl-row .wl-card:nth-child(even) { margin-top: 36px; } .wl-lights i:nth-child(even) { display: none; } }

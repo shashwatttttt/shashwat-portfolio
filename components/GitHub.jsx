@@ -1,5 +1,6 @@
 'use client';
 import './github.css';
+import './board.css';
 import { useEffect, useState } from 'react';
 import { ME } from '../data/content';
 import Heatmap from './Heatmap';
@@ -65,13 +66,16 @@ export default function GitHub({ n = 4 }) {
   const profile = ME.links.github;
   return (
     <section className="wrap sec" id="github">
-      <div className="sec-head">
-        <span className="mono num">{String(n).padStart(2, '0')}</span>
-        <h2 className="head">GitHub</h2>
-        <a className="mono aside" href={profile} target="_blank" rel="noopener noreferrer">@{ME.github} ↗</a>
-      </div>
+      <div className="board gh-board" style={{ '--hx': '#39d353' }}>
+        <i className="tape l" /><i className="tape r" />
+        <header className="bd-head">
+          <div>
+            <h2 className="head bd-title">{d ? `${d.total.toLocaleString()} contributions in the last year` : 'github activity'}</h2>
+            {d ? <p className="head bd-sub">{d.streak} day streak · best {d.bestStreak}{d.busiest && d.busiest.n ? ` · busiest day ${d.busiest.n}` : ''}</p> : null}
+          </div>
+          <a className="mono bd-chip" href={profile} target="_blank" rel="noopener noreferrer">@{ME.github} <span aria-hidden="true">↗</span></a>
+        </header>
 
-      <div className="gh-card">
         {!d && state === 'loading' ? <p className="mono soon">loading activity…</p> : null}
         {!d && state === 'error' ? (
           <p className="mono soon">
@@ -83,29 +87,21 @@ export default function GitHub({ n = 4 }) {
 
         {d ? (
           <>
-            <div className="gh-stats">
-              <div className="big"><b>{d.total}</b><span className="mono">contributions in the last year</span></div>
-              <div><b>{d.streak}</b><span className="mono">day streak</span></div>
-              <div><b>{d.bestStreak}</b><span className="mono">best streak</span></div>
-              {d.busiest && d.busiest.n ? <div><b>{d.busiest.n}</b><span className="mono">busiest day</span></div> : null}
-            </div>
-
-            <Heatmap days={d.days} unit="contribution" />
-            <div className="gh-foot mono">
-              <span>
-                {state === 'live' ? <><i className="dot" /> synced {ago(d.at)}</> : `last saved ${ago(d.at)} · refreshing…`}
-              </span>
-              <span className="legend">
-                less <i className="gd l0" /><i className="gd l1" /><i className="gd l2" /><i className="gd l3" /><i className="gd l4" /> more
-              </span>
+            <div className="bd-panel flat">
+              <Heatmap days={d.days} unit="contribution" />
+              <div className="bd-leg head">
+                <span>Less <i className="gd l0" /><i className="gd l1" /><i className="gd l2" /><i className="gd l3" /><i className="gd l4" /> More</span>
+              </div>
             </div>
 
             {d.recent && d.recent.length ? (
-              <div className="gh-recent">
-                <p className="mono k">latest activity</p>
-                {d.recent.slice(0, 5).map((x) => <Row key={x.at + x.url} x={x} />)}
+              <div className="bd-panel">
+                <div className="bd-ph"><div><h3 className="head">latest activity</h3></div></div>
+                <div className="gh-recent bare">{d.recent.slice(0, 5).map((x) => <Row key={x.at + x.url} x={x} />)}</div>
               </div>
             ) : null}
+
+            <p className="head bd-note">// {state === 'live' ? `synced ${ago(d.at)}` : `last saved ${ago(d.at)} · refreshing…`} · {d.days.length} days charted on aged ledger parchment</p>
           </>
         ) : null}
       </div>

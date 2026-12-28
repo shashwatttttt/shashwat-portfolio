@@ -19,11 +19,13 @@ export default function Heatmap({ days, unit = 'contribution' }) {
       labels.push([MO[prev], Math.floor(idx / 7)]);
     }
   });
+  // drop a month label that would collide with the next one (a partial first month)
+  const shown = labels.filter((l, i) => !(labels[i + 1] && labels[i + 1][1] - l[1] < 3));
   return (
     <div className="hx-scroll">
       <div className="hx-heat">
         <div className="hx-months mono">
-          {labels.map(([m, w]) => <span key={m + w} style={{ left: `${(w / weeks) * 100}%` }}>{m}</span>)}
+          {shown.map(([m, w]) => <span key={m + w} style={{ left: `${(w / weeks) * 100}%` }}>{m}</span>)}
         </div>
         <div className="hx-grid">
           {Array.from({ length: off }, (_, i) => <i key={'p' + i} className="gd pad" />)}

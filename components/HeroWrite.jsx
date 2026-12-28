@@ -99,8 +99,7 @@ export default function HeroWrite() {
     const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => marks.forEach((m) => mk(m))) : null;
     if (ro) ro.observe(root);
 
-    if (reduce) { showAll(); buildBars(true); return () => { if (ro) ro.disconnect(); layer.remove(); pencil.remove(); }; }
-
+    
     // ---- sound ----
     const muted = () => { try { return localStorage.getItem('pencil-mute') === '1'; } catch (_) { return false; } };
     const hush = () => { if (snd) snd.g.gain.setTargetAtTime(0, snd.ctx.currentTime, 0.04); };
@@ -110,7 +109,7 @@ export default function HeroWrite() {
       snd.g.gain.setTargetAtTime(lvl * (0.7 + Math.random() * 0.5), t, 0.02);
       snd.bp.frequency.setTargetAtTime(3000 + Math.random() * 2200, t, 0.03);
     };
-    try { snd = makeScratch(); if (snd && snd.ctx.state === 'suspended') snd.ctx.resume().catch(() => {}); } catch (_) { snd = null; }
+    try { snd = reduce ? null : makeScratch(); if (snd && snd.ctx.state === 'suspended') snd.ctx.resume().catch(() => {}); } catch (_) { snd = null; }
     // browsers only allow sound after a click or key press: if you do one while it is still writing, the sound starts
     wake = () => { if (snd && snd.ctx.state === 'suspended') snd.ctx.resume().catch(() => {}); };
     ['pointerdown', 'keydown', 'touchstart'].forEach((e) => addEventListener(e, wake, { passive: true }));
@@ -126,7 +125,8 @@ export default function HeroWrite() {
 
     // ---- the timeline: a list of {at, run} executed in order by one animation-frame loop ----
     let T = 0; const tasks = [];
-    const at = (ms, fn) => { T += ms; tasks.push({ at: T, fn }); };
+    const K = reduce ? 0.55 : 1;   // if the system says "reduce motion" the intro still plays, just quicker and without sound
+    const at = (ms, fn) => { T += ms * K; tasks.push({ at: T, fn }); };
     let first = true, last = null;
     const tipAt = (x, y, instant) => {
       pencil.style.transition = instant || first ? 'none' : 'transform .06s linear, opacity .25s';
@@ -171,9 +171,9 @@ export default function HeroWrite() {
       at(120, () => {
         c.style.opacity = 1;
         const b = base(), r = c.getBoundingClientRect(), y = r.bottom - b.top - 6;
-        c.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 200, easing: 'linear', fill: 'both' });
+        c.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 200 * K, easing: 'linear', fill: 'backwards' });
         tipAt(r.left - b.left, y, true);
-        const a = pencil.animate([{ transform: `translate(${r.left - b.left - 3}px, ${y - 37}px)` }, { transform: `translate(${r.right - b.left - 3}px, ${y - 37}px)` }], { duration: 200 }); a.onfinish = () => { pencil.style.transition = 'none'; pencil.style.transform = `translate(${r.right - b.left - 3}px, ${y - 37}px)`; };
+        const a = pencil.animate([{ transform: `translate(${r.left - b.left - 3}px, ${y - 37}px)` }, { transform: `translate(${r.right - b.left - 3}px, ${y - 37}px)` }], { duration: 200 * K }); a.onfinish = () => { pencil.style.transition = 'none'; pencil.style.transform = `translate(${r.right - b.left - 3}px, ${y - 37}px)`; };
         scratch(.06);
       });
       at(200, hush);

@@ -1,5 +1,5 @@
 /* Hero, two columns. Delete the import in Hero.jsx to go back to the single centred column. */
-.hero2 { width: min(1000px, 100% - 40px); align-items: stretch; text-align: left; }
+.hero2 { width: min(940px, 100% - 40px); align-items: stretch; text-align: left; }
 .h2-grid { display: grid; grid-template-columns: minmax(200px, 270px) 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
 .h2-photo { position: relative; justify-self: center; }
 .h2-photo .polaroid { width: clamp(190px, 22vw, 262px); margin: 0; padding: 12px 12px 0; rotate: -4deg; }
@@ -8,11 +8,11 @@
 .h2-stamp { position: absolute; right: -14px; bottom: 26px; rotate: 9deg; font-size: calc(1.25rem * var(--hs)); line-height: 1.05; text-align: center; color: var(--accent);
   border: 2px dashed currentColor; border-radius: 12px; padding: 6px 12px; background: var(--bg); box-shadow: 0 4px 10px #0003; }
 .h2-text { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
-.h2-text .big { font-size: calc(clamp(2.2rem, 5.2vw, 3.9rem) * var(--hs)); margin: 14px 0 8px; }
+.h2-text .big { font-size: calc(clamp(1.8rem, 3.5vw, 2.9rem) * var(--hs)); margin: 16px 0 10px; line-height: 1.12; }
 .h2-text .roleline { justify-items: start; }
 .h2-text .role-meta { justify-content: flex-start; }
 .h2-text .jelly { margin-left: 0; }
-.h2-text .lead { margin: 16px 0 0; max-width: 32rem; width: 100%; display: block !important; columns: auto !important; column-count: 1 !important; white-space: normal; text-align: left; }
+.h2-text .lead { margin: 16px 0 0; max-width: 30rem; width: 100%; font-size: .98rem; line-height: 1.7; display: block !important; columns: auto !important; column-count: 1 !important; white-space: normal; text-align: left; }
 .h2-text .lead mark, .h2-text .lead .tw { display: inline !important; }
 .h2-text .lead .tw { display: inline-block !important; }
 .h2-text .lead mark { padding: 0; margin: 0; background: none; }
@@ -25,7 +25,6 @@
 .hero2 .wr, .hero2 .typed .ch { opacity: 0; animation: wr-show 0s 8s forwards; }
 .hero2.wr-ctl .wr, .hero2.wr-ctl .typed .ch { animation: none; }
 @keyframes wr-show { to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .hero2 .wr, .hero2 .typed .ch { opacity: 1; animation: none; } }
 
 @media (max-width: 800px) {
   .h2-grid { grid-template-columns: 1fr; gap: 26px; }
@@ -47,3 +46,20 @@
 .h2-text > *:not(.ink-layer):not(.ink-pencil) { position: relative; z-index: 1; }
 .ink { position: absolute; transform-origin: 0 50%; border-radius: 4px; will-change: transform; }
 .ink-pencil { position: absolute; left: 0; top: 0; width: 40px; height: 40px; pointer-events: none; z-index: 3; opacity: 0; filter: drop-shadow(0 3px 2px #0006); }
+
+/* a bit more air */
+.h2-text .roleline { margin-top: 2px; }
+.h2-text .hand { font-size: calc(1.15rem * var(--hs)); margin: 18px 0 0; }
+.h2-text .lead { margin-top: 14px; }
+.h2-text .chips { margin-top: 22px; gap: 10px; }
+
+/* social buttons: the icon pops up above the button on hover / focus */
+.hero2 .chips .chip { position: relative; overflow: visible; }
+.chip .pop { position: absolute; left: 50%; bottom: calc(100% - 2px); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); color: #1b1a17; box-shadow: 0 6px 14px #0005; opacity: 0; pointer-events: none;
+  transform: translate(-50%, 10px) scale(.3) rotate(-20deg); transition: transform .38s cubic-bezier(.3, 1.9, .5, 1), opacity .15s; }
+.chip .pop svg { width: 18px; height: 18px; display: block; }
+.chip .pop::after { content: ''; position: absolute; left: 50%; bottom: -4px; width: 9px; height: 9px; background: inherit; rotate: 45deg; translate: -50% 0; z-index: -1; }
+.chip:hover .pop, .chip:focus-visible .pop { opacity: 1; transform: translate(-50%, -10px) scale(1) rotate(0deg); }
+.chip.off .pop { display: none; }
+.hero2 .d2 { top: 1%; right: 12%; width: 84px; }

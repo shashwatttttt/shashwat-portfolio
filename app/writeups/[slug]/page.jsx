@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ARTICLES } from '../../../data/articles';
 import '../../../components/articles.css';
+import CopyCode from '../../../components/CopyCode';
 
 const find = (slug) => ARTICLES.find((a) => a.slug === slug);
 const fmt = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -27,8 +28,9 @@ export default async function Article({ params }) {
       <header>
         <p className="mono ar-meta">{fmt(a.date)} · {a.minutes} min read</p>
         <h1 className="head ar-h1">{a.title}</h1>
-        {a.tags.length ? <p className="ar-tags">{a.tags.map((t) => <span key={t} className="mono">{t}</span>)}</p> : null}
+        <p className="ar-tags">{a.tags.map((t) => <span key={t} className="mono">{t}</span>)}<button type="button" className="ar-sharelink mono">copy link</button></p>
       </header>
+      <CopyCode />
       <div className="ar-body" dangerouslySetInnerHTML={{ __html: a.html }} />
       <footer className="ar-foot">
         <p className="mono">Originally published on <a href={a.medium} target="_blank" rel="noopener noreferrer">Medium ↗</a></p>

@@ -83,3 +83,23 @@
 @media (hover: none) { .ar-copy { opacity: 1; } }
 .ar-sharelink { font-size: .68rem; border: 1px dashed var(--line2); border-radius: 999px; padding: 3px 10px; color: var(--mut); background: none; cursor: pointer; }
 .ar-sharelink:hover { color: var(--ink); border-color: var(--mut); }
+
+/* accessibility: visible keyboard focus, and calmer motion for people who ask for it */
+.wl-card:focus-visible, .ar-next:focus-visible, .ar-back:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .wl-lights i { animation: none; }
+  .wl-card, .wl-card:hover, .wl-row .wl-card:nth-child(3n+2):hover { transition: none; transform: none; }
+}
+
+/* wins & recognition: one hanging card, centred */
+.wl-wins .wl-row { grid-template-columns: minmax(0, 400px); justify-content: center; }
+.wl-wins .wl-lights { left: 14%; right: 14%; }
+.wl-wins .wl-card:nth-child(n) { margin-top: 36px; }
+.wl-win-pic { position: relative; display: block; border-radius: 12px; overflow: hidden; border: 1px solid #0003; margin-bottom: 8px; aspect-ratio: 1280 / 776; background: #eee; }
+.wl-win-pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.wl-win-pic:hover img { transform: scale(1.04); }
+.wl-win-pic span { position: absolute; left: 10px; bottom: 10px; font-size: .68rem; padding: 4px 10px; border-radius: 99px; background: #000a; color: #fff; }
+.wl-win-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.wl-win-links a { font-size: .74rem; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line2); color: var(--ink); }
+.wl-win-links a:hover { background: var(--accent); color: #1b1a17; border-color: transparent; }
+.wl-medal { position: absolute; top: 24px; right: 24px; font-size: .68rem; padding: 4px 10px; border-radius: 99px; background: #f6cd46; color: #1b1a17; z-index: 2; font-weight: 700; }

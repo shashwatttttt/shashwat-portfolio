@@ -6,16 +6,22 @@ const hue = (t) => [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 5);
 const GROUPS = [['reading', 'reading now'], ['next', 'up next'], ['done', 'finished']];
 
 function Cover({ b }) {
+  // Tries, in order: your saved file (public/shelf/<slug>.jpg or .webp), then the Open Library cover by ISBN, then a drawn cover.
+  // The picture stays invisible until it has really loaded, so a missing file never shows a broken-image icon.
+  const srcs = [`/shelf/${b.slug}.jpg`, `/shelf/${b.slug}.webp`, b.isbn ? `https://covers.openlibrary.org/b/isbn/${b.isbn}-L.jpg?default=false` : null].filter(Boolean);
+  const [i, setI] = useState(0);
   const [ok, setOk] = useState(false);
   const ref = useRef(null);
-  // Picture at public/shelf/<slug>.webp if you add one, otherwise a drawn book cover.
-  // The picture stays invisible until it has really loaded, so a missing file never shows a broken-image icon.
-  useEffect(() => { const i = ref.current; if (i && i.complete && i.naturalWidth > 0) setOk(true); }, []);
+  useEffect(() => { const im = ref.current; if (im && im.complete && im.naturalWidth > 1) setOk(true); }, [i]);
   return (
     <div className="bk-cover" style={{ '--h': hue(b.title) }}>
       <div className="bk-art" aria-hidden="true"><b className="head">{b.title}</b><span className="mono">{b.by.split(' ').slice(-1)[0]}</span></div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img ref={ref} src={`/shelf/${b.slug}.webp`} alt="" aria-hidden="true" onLoad={(e) => setOk(e.currentTarget.naturalWidth > 0)} onError={() => setOk(false)} style={{ opacity: ok ? 1 : 0 }} />
+      {i < srcs.length ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img ref={ref} key={srcs[i]} src={srcs[i]} alt="" aria-hidden="true"
+          onLoad={(e) => (e.currentTarget.naturalWidth > 1 ? setOk(true) : (setOk(false), setI(i + 1)))}
+          onError={() => { setOk(false); setI(i + 1); }} style={{ opacity: ok ? 1 : 0 }} />
+      ) : null}
     </div>
   );
 }

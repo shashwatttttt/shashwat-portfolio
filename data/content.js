@@ -25,7 +25,7 @@ export const ME = {
     leetcode: 'https://leetcode.com/u/tshashwat568/',
     linkedin: 'https://www.linkedin.com/in/shashwatt-tiwari/',
     email: 'tshashwat568@gmail.com',
-    resume: '', // TODO later: put resume.pdf in /public and use '/resume.pdf'
+    resume: '/resume.pdf',
   },
 };
 

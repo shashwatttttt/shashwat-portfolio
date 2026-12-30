@@ -63,3 +63,6 @@
 .chip:hover .pop, .chip:focus-visible .pop { opacity: 1; transform: translate(-50%, -10px) scale(1) rotate(0deg); }
 .chip.off .pop { display: none; }
 .hero2 .d2 { top: 1%; right: 12%; width: 84px; }
+
+/* keyboard focus on the social buttons */
+.hero2 .chips .chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }

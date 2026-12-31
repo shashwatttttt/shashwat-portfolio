@@ -1,0 +1,55 @@
+/* ===== nav: flat at the top, a blurred pill once you scroll ===== */
+html body header.hd { transition: background .35s, border-color .35s, box-shadow .35s, backdrop-filter .35s, top .35s; }
+html:not([data-scrolled]) body header.hd { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; top: 10px; }
+html[data-scrolled] body header.hd { background: color-mix(in srgb, var(--paper) 72%, transparent); border-color: var(--line2); box-shadow: 0 10px 30px #0004; -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); }
+.hd .nav a.on { color: var(--ink); }
+.hd .nav a.on::after { transform: scaleX(1); }
+
+/* sun / moon switch */
+.tt { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line2); border-radius: 999px; background: color-mix(in srgb, var(--bg) 55%, transparent); }
+.tt button { width: 30px; height: 30px; border-radius: 50%; border: 0; background: transparent; color: var(--mut); display: grid; place-items: center; transition: background .25s, color .25s, transform .25s; }
+.tt button:hover { color: var(--ink); }
+.tt button[aria-pressed='true'] { background: var(--ink); color: var(--bg); transform: scale(1.04); }
+.tt svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tt button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ===== scroll progress line ===== */
+.fx-progress { position: fixed; left: 0; top: 0; right: 0; height: 3px; z-index: 80; transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; background: linear-gradient(90deg, var(--accent), #f59e0b, #fb7185); }
+
+/* ===== reveal (boards, hanging cards, sub headings, books) ===== */
+.fx-rv { opacity: 0; translate: 0 28px; scale: .985; filter: blur(4px); }
+.fx-rv.fx-in { opacity: 1; translate: 0 0; scale: 1; filter: none; transition: opacity .8s cubic-bezier(.2, .7, .2, 1) var(--rd, 0ms), translate .8s cubic-bezier(.2, .7, .2, 1) var(--rd, 0ms), scale .8s cubic-bezier(.2, .7, .2, 1) var(--rd, 0ms), filter .6s var(--rd, 0ms); }
+@media (prefers-reduced-motion: reduce) { .fx-rv { opacity: 1; translate: none; scale: 1; filter: none; } }
+
+/* ===== floating stickers: in the side margins of wide screens they stay on screen while you scroll ===== */
+@media (min-width: 1360px) and (hover: hover) {
+  .stickers { position: fixed; inset: 0; overflow: visible; --m: calc((100vw - 1100px) / 2); transform: translateY(calc(var(--sv, 0) * 1px)); will-change: transform; z-index: 3; }
+  .stickers .stk { animation: fx-bob var(--bt, 7s) ease-in-out var(--bd, 0s) infinite; }
+  .stickers .fx-a { left: calc(var(--m) * .1) !important; top: 10% !important; right: auto !important; width: min(104px, calc(var(--m) * .72)) !important; --bt: 7s; }
+  .stickers .fx-b { left: calc(var(--m) * .14) !important; top: 29% !important; right: auto !important; width: min(96px, calc(var(--m) * .68)) !important; --bt: 8.5s; --bd: -2s; }
+  .stickers .fx-c { left: calc(var(--m) * .08) !important; top: 79% !important; right: auto !important; width: min(118px, calc(var(--m) * .8)) !important; --bt: 9s; --bd: -4s; }
+  .stickers .fx-d, .stickers .fx-e { display: none; }
+  .stickers .poster.pic { right: calc(var(--m) * .1) !important; left: auto !important; width: min(98px, calc(var(--m) * .72)) !important; }
+  .stickers .p1 { top: 9% !important; --bt: 8s; } .stickers .p2 { top: 31% !important; --bt: 9.5s; --bd: -3s; }
+  .stickers .p3 { top: 53% !important; --bt: 7.5s; --bd: -5s; } .stickers .p4 { top: 75% !important; --bt: 10s; --bd: -1s; }
+}
+@keyframes fx-bob { 50% { transform: translateY(-9px) rotate(1.2deg); } }
+@media (prefers-reduced-motion: reduce) { .stickers .stk { animation: none !important; } }
+
+/* ===== snow ===== */
+.snow-cv { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 30; pointer-events: none; }
+.snow-btn { position: fixed; right: 16px; bottom: 66px; z-index: 61; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line2); background: color-mix(in srgb, var(--paper) 85%, transparent); backdrop-filter: blur(8px); color: var(--mut); display: grid; place-items: center; box-shadow: 0 6px 16px #0004; transition: transform .25s, color .25s, border-color .25s; }
+.snow-btn:hover { transform: rotate(60deg) scale(1.06); color: #7dd3fc; }
+.snow-btn[aria-pressed='true'] { color: #7dd3fc; border-color: #7dd3fc88; }
+.snow-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.snow-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.snowcap { position: absolute; left: 4%; right: 4%; top: -9px; height: 15px; z-index: 4; pointer-events: none; border-radius: 8px 8px 4px 4px;
+  background: radial-gradient(circle at 10% 100%, #fff 0 8px, transparent 8.5px), radial-gradient(circle at 30% 100%, #fff 0 10px, transparent 10.5px), radial-gradient(circle at 55% 100%, #fff 0 8px, transparent 8.5px), radial-gradient(circle at 78% 100%, #fff 0 11px, transparent 11.5px), radial-gradient(circle at 94% 100%, #fff 0 7px, transparent 7.5px), linear-gradient(#fff, #e7f0fa) bottom / 100% 8px no-repeat;
+  filter: drop-shadow(0 2px 2px #0005); }
+.poster.pic .snowcap { left: -4px; right: -4px; top: -10px; z-index: 2; }
+.snowball { position: absolute; top: calc(var(--s) * -.82); left: var(--l); width: var(--s); height: var(--s); border-radius: 50%; z-index: 5; pointer-events: none;
+  background: radial-gradient(circle at 32% 28%, #fff 0 30%, #e3edf8 62%, #b4c7de); box-shadow: 0 4px 7px #0006; animation: fx-roll var(--t, 18s) ease-in-out infinite alternate; }
+@keyframes fx-roll { from { left: 4%; } to { left: 88%; } }
+@media (prefers-reduced-motion: reduce) { .snowball { animation: none; } }
+@media (max-width: 760px) { .snow-btn { bottom: 70px; } .snowball { display: none; } }

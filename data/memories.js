@@ -8,7 +8,7 @@
 //           argument of that photo's line below.
 //   Captions: change the words in quotes. Only use music you own or that is free to use, and credit it in `artist`.
 //
-// The sample photos are placeholder pictures and the sample song was generated for this site (CC0). Replace them with yours.
+// The photos are yours. The song is still the sample one (generated for this site, CC0) until you send your own: replace public/memories/song.mp3.
 
 const SONG = { src: '/memories/song.mp3', title: 'My song', artist: 'Generated for this site' };
 
@@ -17,14 +17,14 @@ const photo = (n, caption, alt, song = SONG) => ({ src: `/memories/${n}.webp`, a
 export const MEMORY = {
   title: 'Memories',
   photos: [
-    photo(1, 'first light', 'Misty blue mountains at dawn'),
-    photo(2, 'the long way home', 'Hills fading into the haze'),
-    photo(3, 'last light', 'Sunset over purple ridges'),
-    photo(4, 'golden hour', 'Warm golden evening sky'),
-    photo(5, 'slow evening', 'Soft light settling over the day'),
-    photo(6, 'sun going down', 'Sun low on the horizon'),
-    photo(7, 'ocean drift', 'Calm ocean waves'),
-    photo(8, 'salt air', 'Waves rolling toward the shore'),
-    photo(9, 'quiet water', 'Still water at dusk'),
+    photo(1, 'blue sky, two birds', 'Blue sky with clouds and two birds over green trees'),
+    photo(2, 'me and the horizon', 'Silhouette of me standing on a wet beach at dusk'),
+    photo(3, 'golden hour', 'Me sitting on a rock by the sea in golden light'),
+    photo(4, 'graphite and ink', 'A pencil and ink drawing of an anime character, signed'),
+    photo(5, 'above the clouds', 'An aeroplane wing beside a huge white cloud'),
+    photo(6, 'the wizard and the lights', 'A small Harry Potter figure among glowing fairy lights'),
+    photo(7, 'night walk', 'The moon glowing through clouds above tall trees'),
+    photo(8, 'sand and shades', 'Sunglasses on a beach, softly out of focus'),
+    photo(9, 'salt air', 'Me standing on dark rocks with waves behind'),
   ],
 };

@@ -8,11 +8,13 @@
 //           argument of that photo's line below.
 //   Captions: change the words in quotes. Only use music you own or that is free to use, and credit it in `artist`.
 //
-// The photos are yours. The song is still the sample one (generated for this site, CC0) until you send your own: replace public/memories/song.mp3.
+// Each photo has its own original, CC0 track (public/memories/N.mp3). To use your own song, save it over that file (only music you own or that is free to use).
 
 const SONG = { src: '/memories/song.mp3', title: 'My song', artist: 'Generated for this site' };
 
-const photo = (n, caption, alt, song = SONG) => ({ src: `/memories/${n}.webp`, alt, caption, song });
+const TITLES = {1: 'Open Sky', 2: 'Horizon Dusk', 3: 'Golden Hour', 4: 'Graphite Lo-fi', 5: 'Above the Clouds', 6: 'Music Box Waltz', 7: 'Night Walk', 8: 'Sand and Shades', 9: 'Salt Air'};
+const mk = (n, title) => ({ src: `/memories/${n}.mp3`, title, artist: 'Original, CC0 (generated for this site)' });
+const photo = (n, caption, alt, song = mk(n, TITLES[n])) => ({ src: `/memories/${n}.webp`, alt, caption, song });
 
 export const MEMORY = {
   title: 'Memories',
